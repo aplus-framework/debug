@@ -17,6 +17,8 @@ class CollectorMock extends Collector
 
     public function getContents() : string
     {
-        return '<p>Collector: ' . $this->getName() . '</p>';
+        $this->obStart();
+        echo '<p>Collector: ' . $this->getName() . '</p>';
+        return $this->obGetClean();
     }
 }

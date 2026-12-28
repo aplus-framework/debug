@@ -9,6 +9,8 @@
  */
 namespace Aplus\Debug;
 
+use RuntimeException;
+
 /**
  * Class Collector.
  *
@@ -63,6 +65,35 @@ abstract class Collector
     public function hasData() : bool
     {
         return !empty($this->data);
+    }
+
+    /**
+     * Turn on output buffering.
+     *
+     * @param callable|null $callback
+     * @param int $chunkSize
+     * @param int $flags
+     */
+    protected function obStart(?callable $callback = null, int $chunkSize = 0, int $flags = \PHP_OUTPUT_HANDLER_STDFLAGS) : void
+    {
+        $started = \ob_start($callback, $chunkSize, $flags);
+        if ($started === false) {
+            throw new RuntimeException('Unable to turn on output buffering');
+        }
+    }
+
+    /**
+     * Get current buffer contents and delete current output buffer.
+     *
+     * @return string
+     */
+    protected function obGetClean() : string
+    {
+        $contents = \ob_get_clean();
+        if ($contents === false) {
+            throw new RuntimeException('Unable to get current buffer contents and delete current output buffer');
+        }
+        return $contents;
     }
 
     /**

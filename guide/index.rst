@@ -425,13 +425,13 @@ are data:
         ...
         public function getContents() : string
         {
-            ob_start();
+            $this->obStart();
             ?>
             <p>Collector: <?= $this->getName() ?></p>
             <?php
             $data = $this->getData();
             if (empty($data)) {
-                return ob_get_clean();
+                return $this->obGetClean();
             }
             ?>
             <table>
@@ -455,7 +455,7 @@ are data:
                 </tbody>
             </table>
             <?php
-            return ob_get_clean();
+            return $this->obGetClean();
         }
     }
 
